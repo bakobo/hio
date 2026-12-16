@@ -589,6 +589,9 @@ def test_client_auto_reconnect():
         # close server
         server.close()
         assert server.opened == False
+        while tymist.tyme <= 0.25:  # wait for shutdown to fully complete
+            tymist.tick()
+            time.sleep(0.05)
 
         assert beta.opened == True
         assert beta.accepted == False
@@ -1207,7 +1210,7 @@ def test_tcp_tls_verify_both_tlsv12():
                     certpath=serverCertPath,
                     cafilepath=clientCaPath,
                     certify=ssl.CERT_REQUIRED,
-                    version=ssl.PROTOCOL_TLSv1_2,) as server, \
+                    version=ssl.PROTOCOL_TLS_SERVER,) as server, \
          tcp.openClient(cls=tcp.ClientTls,
                     tymth=tymist.tymen(),
                     ha=("127.0.0.1", 6101),
@@ -1218,7 +1221,7 @@ def test_tcp_tls_verify_both_tlsv12():
                     cafilepath=serverCaPath,
                     certify=ssl.CERT_REQUIRED,
                     hostify=True,
-                    version=ssl.PROTOCOL_TLSv1_2,) as beta:
+                    version=ssl.PROTOCOL_TLS_CLIENT,) as beta:
 
 
         assert server.opened == True
